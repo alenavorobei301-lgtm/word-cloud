@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Облако ассоциаций</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/qr.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header><span>Облако ассоциаций</span><span id="status" role="status"></span></header>
+    <section id="login" hidden>
+      <h1>Вход для ведущего</h1>
+      <form id="login-form">
+        <label>Ключ ведущего<input required type="password" name="key" autocomplete="current-password"></label>
+        <button>Войти</button>
+      </form>
+    </section>
+    <section id="host" hidden>
+      <h1>Управление раундом</h1>
+      <form id="start">
+        <label>Тема раунда<input name="prompt" value="Какие ассоциации у вас возникают?" required maxlength="140"></label>
+        <button id="start-button">Начать раунд</button>
+      </form>
+      <button id="stop" hidden>Завершить раунд</button>
+      <details open>
+        <summary>Ссылка для участников</summary>
+        <div id="share"><img id="qr" alt="QR-код ссылки для участников" hidden>
+          <div><a id="join-link"></a><button id="copy">Скопировать ссылку</button></div>
+        </div>
+      </details>
+    </section>
+    <section id="participant" hidden>
+      <h1 id="topic">Ожидаем начала раунда</h1>
+      <p id="message"></p>
+      <form id="answer" hidden>
+        <label>Первая ассоциация<input name="first" required maxlength="40"></label>
+        <label>Вторая ассоциация<input name="second" required maxlength="40"></label>
+        <label>Третья ассоциация<input name="third" required maxlength="40"></label>
+        <button>Отправить</button>
+      </form>
+    </section>
+    <p id="notice" role="status"></p>
+    <section id="results" hidden>
+      <div class="results-heading"><h2 id="results-title">Облако слов</h2><span id="total"></span></div>
+      <div id="cloud" aria-label="Ассоциации по частоте"></div>
+    </section>
+  </main>
+</body>
+</html>
